@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bianca Manganaan &amp; Carousel Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        :root {
+            --bg: #0f0d0b;
+            --card: #1a1714;
+            --card-lighter: #221f1a;
+            --orange: #d4874d;
+            --orange-glow: #e8995a;
+            --orange-dim: #a66a3a;
+            --cream: #f5e6d3;
+            --text: #c4b5a3;
+            --text-dim: #8a7e70;
+            --white: #faf3eb;
+            --border: rgba(212,135,77,0.18);
+            --dash-border: 1.5px dashed rgba(212,135,77,0.22);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        a { color: var(--orange); text-decoration: none; transition: all .3s; }
+        a:hover { color: var(--orange-glow); }
+
+        ::selection { background: var(--orange); color: var(--bg); }
+
+        /* ═════════════════
+           BOOTSTRAP NAVBAR 
+        ════════════════════*/
+        .navbar {
+            background: rgba(15, 13, 11, 0.85) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: var(--dash-border);
+            padding: 0 40px;
+            height: 70px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 13, 11, 0.95) !important;
+            box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+        }
+
+     
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dim));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--bg);
+        }
+
+        .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+
+        .navbar-nav .nav-link {
+            color: var(--text-dim) !important;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            padding: 8px 18px !important;
+            margin: 0 2px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid transparent;
+            transition: all .3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-nav .nav-link i {
+            font-size: 15px;
+            opacity: .6;
+            transition: all .3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: rgba(212,135,77,0.06);
+            color: var(--cream) !important;
+        }
+
+        .navbar-nav .nav-link:hover i {
+            opacity: 1;
+            color: var(--orange);
+        }
+
+        .navbar-nav .nav-link.active {
+            border: var(--dash-border);
+            background: rgba(212,135,77,0.04);
+            color: var(--orange) !important;
+        }
+
+        .navbar-nav .nav-link.active i {
+            opacity: 1;
+            color: var(--orange);
+        }
+
+   
+        .dropdown-menu {
+            background: var(--card);
+            border: var(--dash-border);
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            margin-top: 10px !important;
+        }
+
+        .dropdown-item {
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: .4px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all .3s;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(212,135,77,0.08);
+            color: var(--orange);
+        }
+
+        .dropdown-divider {
+            border-color: rgba(212,135,77,0.12);
+        }
+
+        .nav-cta {
+            padding: 10px 28px;
+            border: var(--dash-border);
+            border-radius: 50px;
+            color: var(--orange) !important;
+            font-weight: 500;
+            font-size: 13px;
+            letter-spacing: .5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all .3s;
+            background: transparent;
+            text-transform: uppercase;
+        }
+
+        .nav-cta:hover {
+            background: rgba(212,135,77,0.08);
+            color: var(--orange-glow) !important;
+        }
+
+  
+        .navbar-toggler {
+            border: var(--dash-border);
+            padding: 6px 10px;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(212,135,77,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ═══════════════════
+           BOOTSTRAP CAROUSEL 
+        ══════════════════════ */
+        .carousel-section {
+            padding-top: 70px;
+        }
+
+        .carousel-item {
+            height: 92vh;
+            min-height: 550px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15,13,11,0.92), rgba(212,135,77,0.15));
+            z-index: 1;
+        }
+
+        .carousel-item img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6) saturate(0.8);
+        }
+
+  
+        .carousel-caption {
+            z-index: 2;
+            bottom: 50%;
+            transform: translateY(50%);
+            text-align: left;
+            max-width: 680px;
+            left: 8%;
+            right: auto;
+            padding: 0;
+        }
+
+        .carousel-caption .caption-greeting {
+            color: var(--orange);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .carousel-caption .caption-greeting::before {
+            content: '';
+            width: 40px;
+            height: 1.5px;
+            background: var(--orange);
+            display: inline-block;
+        }
+
+        .carousel-caption h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            color: var(--white);
+        }
+
+        .carousel-caption h1 em {
+            font-style: italic;
+            color: var(--orange);
+        }
+
+        .carousel-caption p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 2.2rem;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+ 
+        .carousel-caption .btn-portfolio-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border: var(--dash-border);
+            border-radius: 50px;
+            color: var(--orange);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all .3s;
+            background: transparent;
+            text-decoration: none;
+        }
+
+        .carousel-caption .btn-portfolio-outline:hover {
+            background: rgba(212,135,77,0.08);
+            color: var(--orange-glow);
+        }
+
+        .carousel-caption .btn-portfolio-solid {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: var(--orange);
+            border: none;
+            border-radius: 50px;
+            color: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all .3s;
+            text-decoration: none;
+            margin-left: 14px;
+        }
+
+        .carousel-caption .btn-portfolio-solid:hover {
+            background: var(--orange-glow);
+            transform: translateY(-2px);
+            color: var(--bg);
+        }
+
+
+        .carousel-indicators {
+            bottom: 40px;
+            gap: 8px;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(212,135,77,0.4);
+            background: transparent;
+            opacity: 0.6;
+            transition: all 0.4s ease;
+        }
+
+        .carousel-indicators .active {
+            background: var(--orange);
+            border-color: var(--orange);
+            opacity: 1;
+            box-shadow: 0 0 16px rgba(212,135,77,0.4);
+            transform: scale(1.3);
+        }
+
+  
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 56px;
+            height: 56px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(26,23,20,0.7);
+            backdrop-filter: blur(12px);
+            border: var(--dash-border);
+            border-radius: 50%;
+            margin: 0 2rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            background: rgba(212,135,77,0.15);
+            border-color: var(--orange);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 16px;
+            height: 16px;
+            filter: none;
+            background-image: none;
+        }
+
+        .carousel-control-prev-icon::after {
+            content: '\F284';
+            font-family: 'bootstrap-icons';
+            color: var(--orange);
+            font-size: 18px;
+        }
+
+        .carousel-control-next-icon::after {
+            content: '\F285';
+            font-family: 'bootstrap-icons';
+            color: var(--orange);
+            font-size: 18px;
+        }
+
+
+        .slide-badge {
+            position: absolute;
+            top: 100px;
+            right: 6%;
+            z-index: 3;
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            font-weight: 700;
+            color: rgba(212,135,77,0.06);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* ═════════════════
+           FEATURES SECTION 
+        ═════════════════════ */
+        .features-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--cream);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--orange);
+        }
+
+        .section-subtitle {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: var(--dash-border);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: all .4s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(212,135,77,0.4);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dim));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--bg);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--cream);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ═════════
+           FOOTER
+        ════════════*/
+        footer {
+            background: var(--card);
+            border-top: var(--dash-border);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--text-dim);
+            letter-spacing: .3px;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: var(--dash-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            font-size: 14px;
+            transition: all .3s;
+            margin: 0 5px;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: rgba(212,135,77,0.08);
+        }
+
+        /* ════════════
+           RESPONSIVE
+        ═══════════════ */
+        @media (max-width: 991px) {
+            .navbar { padding: 0 20px; }
+            .navbar-collapse {
+                background: var(--card);
+                border: var(--dash-border);
+                border-radius: var(--radius);
+                padding: 20px;
+                margin-top: 12px;
+            }
+            .nav-cta {
+                margin-top: 12px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-caption h1 { font-size: 2.2rem; }
+            .carousel-caption {
+                left: 5%;
+                right: 5%;
+                text-align: center;
+            }
+            .carousel-caption .caption-greeting { justify-content: center; }
+            .carousel-caption .btn-portfolio-solid { margin-left: 0; margin-top: 10px; }
+            .carousel-control-prev, .carousel-control-next { display: none; }
+            .slide-badge { display: none; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═════════════════
+         BOOTSTRAP NAVBAR 
+    ══════════════════════ -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <!-- Brand (matches portfolio .brand layout) -->
+            <a class="navbar-brand" href="#">
+                <div class="brand-icon">B</div>
+                <span class="brand-text">Bianca Manganaan</span>
+            </a>
+
+            <!-- Mobile Toggler -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Collapsible Nav -->
+            <div class="collapse navbar-collapse" id="portfolioNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="bi bi-house"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">
+                            <i class="bi bi-grid"></i> Features
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            <i class="bi bi-person"></i> About
+                        </a>
+                    </li>
+                    <!-- Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-folder"></i> Projects
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">UDP Pokemon Game</a></li>
+                            <li><a class="dropdown-item" href="#">Payroll System</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Voltage Regulator</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            <i class="bi bi-envelope"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+                <!-- CTA Button (matches .hire-top-btn) -->
+                <a href="#contact" class="nav-cta">
+                    <i class="bi bi-send"></i> Hire Me
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════════
+         BOOTSTRAP CAROUSEL 
+    ════════════════════════ -->
+    <section class="carousel-section" id="home">
+        <div id="portfolioCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 — Hero / Introduction -->
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1920&q=80" alt="Coding">
+                    <div class="slide-badge">01</div>
+                    <div class="carousel-caption">
+                        <div class="caption-greeting">Hi there!</div>
+                        <h1>Computer Engineering &amp;<br><em>Cybersecurity</em> Student</h1>
+                        <p>I am a dedicated Computer Engineering student from De La Salle University, passionate about building secure systems and turning creative ideas into innovative digital solutions.</p>
+                        <div>
+                            <a href="#" class="btn-portfolio-outline"><i class="bi bi-file-earmark-person"></i> View Resume</a>
+                            <a href="#contact" class="btn-portfolio-solid"><i class="bi bi-send-fill"></i> Hire Me Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 — Projects -->
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80" alt="Cybersecurity">
+                    <div class="slide-badge">02</div>
+                    <div class="carousel-caption">
+                        <div class="caption-greeting">My Works</div>
+                        <h1>Building <em>Secure</em> &amp;<br>Innovative Solutions</h1>
+                        <p>From UDP-based multiplayer games to payroll management systems and voltage regulator circuits — my projects span networking, software, and hardware engineering.</p>
+                        <div>
+                            <a href="#features" class="btn-portfolio-outline"><i class="bi bi-grid"></i> View Projects</a>
+                            <a href="#" class="btn-portfolio-solid"><i class="bi bi-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 — Contact -->
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Technology">
+                    <div class="slide-badge">03</div>
+                    <div class="carousel-caption">
+                        <div class="caption-greeting">Let's Connect</div>
+                        <h1>Ready to <em>Collaborate</em><br>&amp; Create Together</h1>
+                        <p>Whether it's web development, cybersecurity, data analysis, or electronics — I'm always open to new opportunities and exciting challenges.</p>
+                        <div>
+                            <a href="#contact" class="btn-portfolio-outline"><i class="bi bi-envelope"></i> Contact Me</a>
+                            <a href="#" class="btn-portfolio-solid"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#portfolioCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#portfolioCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ═════════════════
+         FEATURES SECTION 
+    ══════════════════════ -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title text-center">My <em>Skills</em> &amp; Expertise</h2>
+            <p class="section-subtitle text-center">Areas of focus built through years of academic and project experience</p>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+                        <h5>Cybersecurity</h5>
+                        <p>Network security, penetration testing, cryptography, and vulnerability assessment through hands-on lab exercises and coursework.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-code-slash"></i></div>
+                        <h5>Web Development</h5>
+                        <p>Building responsive websites with HTML, CSS, JavaScript, and Bootstrap. Experienced in front-end architecture and UI design.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-cpu"></i></div>
+                        <h5>Electronics</h5>
+                        <p>Circuit design, amplifier analysis, voltage regulators, and digital logic — from transistor-level to system-level engineering.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-bar-chart"></i></div>
+                        <h5>Data Science</h5>
+                        <p>Statistical analysis, numerical methods, and data-driven decision making. Minor in Data Science at DLSU.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-controller"></i></div>
+                        <h5>Game Networking</h5>
+                        <p>Multiplayer game development using UDP networking protocols, Unity, and C#. Led networking implementation for team projects.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-camera-reels"></i></div>
+                        <h5>Video Editing</h5>
+                        <p>Freelance video editor using Adobe Premiere Pro and After Effects. Creating high-quality content for clients.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════
+         FOOTER
+    ═════════════ -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-social mb-3">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-github"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+            <p class="mb-2">bianca_manganaan@dlsu.edu.ph &nbsp;&middot;&nbsp; +63 956 085 3210</p>
+            <p>&copy; 2026 Bianca Manganaan. Built with Bootstrap 5 for LBYCPG3.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Active nav link on click
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function () {
+                document.querySelectorAll('.navbar-nav .nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
